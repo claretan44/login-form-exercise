@@ -7,19 +7,19 @@
     <link href="src/output.css" rel="stylesheet">
 </head>
 <body>
-    <main class="flex flex-col justify-center-safe items-center md:flex-row md:justify-evenly bg-yellow-500 h-dvh">
-        <div class="md:flex md:flex-col bg-red-500 md:justify-center-safe">
-            <img class="max-w-40 md:max-w-full" src="img/watermelon transparent.png">
+    <main class="flex flex-col justify-center-safe items-center md:flex-row md:justify-evenly h-dvh">
+        <div class="md:flex md:flex-col md:justify-center-safe">
+            <img class="max-w-20 md:max-w-full" src="img/watermelon transparent.png">
         </div>
-        <div class="md:flex md:flex-col bg-blue-500 md:justify-center-safe">
-            <h1>Buri Melon</h1>
-            <p>Please enter your details to log in.</p>
+        <div class="md:flex md:flex-col md:justify-center-safe">
+            <h1 class="text-center md:text-left">Buri Melon</h1>
+            <p class="text-center md:text-left">Please enter your details to log in.</p>
             <form class="flex flex-col">
                 <label for="email">Email:</label>
-                <input type="email" id="email" name="email">
+                <input type="email" id="email" name="email" class="border-purple-300 border-1 rounded-full shadow-sm focus:border-2 focus:outline-none focus:border-purple-500">
                 <label for="password">Password:</label>
-                <input type="password" id="password" name="password">
-                <button type="submit"> Log in!</button>
+                <input type="password" id="password" name="password" class="border-purple-300 border-1 rounded-full shadow-sm focus:border-2 focus:outline-none focus:border-purple-500">
+                <button type="submit" class="bg-purple-800 rounded-full text-white"> Log in!</button>
             </form>
         </div>
     </main>
