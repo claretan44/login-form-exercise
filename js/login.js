@@ -30,8 +30,26 @@ function clearStatusMessage(){
     container.innerHTML = '';
 }
 
-//function for authentication/fetching from the API
-async function authenticateUser(){
+//function to display user profile 
+function displayProfile(user){
+    try{
+        document.getElementById('userProfile').classList.toggle('hidden');
+        const img = document.getElementById('profileImage');
+        const name = document.getElementById('profileName');
+        const email = document.getElementById('profileEmail');
+        const message = document.getElementById('funnyMessage');
+
+        img.src=user.image
+        name.innerHTML = user.firstName + ' ' + user.lastName;
+        email.innerHTML = user.email;
+        message.innerHTML = 'Melon Status: No available melons';
+    }
+    catch(error){
+        console.log(error)
+    }
+}
+//function for connecting to the login API
+async function loginUser(){
     showStatusMessage('loading...');
     //create the json data to be sent to the api
     const content = {
@@ -47,10 +65,11 @@ async function authenticateUser(){
     try{
         const response = await fetch('https://dummyjson.com/auth/login', options);
         const processedResponse = await response.json();
+        console.log(response)
         if(processedResponse.accessToken){
-            console.log(processedResponse)
             clearStatusMessage();
-            showStatusMessage(processedResponse.gender);
+            showStatusMessage('Login Successful: Welcome to Buri Melon');
+            displayProfile(processedResponse)
         }
         else{
             clearStatusMessage();
@@ -70,7 +89,7 @@ document.addEventListener('DOMContentLoaded', function(event){
     form.addEventListener('submit', (event) => {
         event.preventDefault();
         hideForm()
-        authenticateUser();
+        loginUser();
     });
     
 })
