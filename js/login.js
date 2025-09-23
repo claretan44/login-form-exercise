@@ -31,12 +31,12 @@ function clearStatusMessage(){
 }
 
 //function for authentication/fetching from the API
-async function authenticateUser(username, password){
+async function authenticateUser(){
     showStatusMessage('loading...');
     //create the json data to be sent to the api
     const content = {
-        username: username,
-        password: password
+        username: document.getElementById('username').value,
+        password: document.getElementById('password').value
     }
     //create the options object for fetch url
     const options = {
@@ -66,6 +66,11 @@ async function authenticateUser(username, password){
 
 //ensure the document is loaded before running to prevent errors
 document.addEventListener('DOMContentLoaded', function(event){
-    hideForm();
-    authenticateUser('emilys','emilyspass');
+    const form = document.getElementById('loginForm');
+    form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        hideForm()
+        authenticateUser();
+    });
+    
 })
