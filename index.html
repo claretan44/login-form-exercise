@@ -24,11 +24,13 @@
             </form>
             <p class="hidden text-center" id="statusMessage">
             </p>
-            <div class="hidden flex flex-col" id="userProfile">
-                <img id="profileImage">
-                <h2 id="profileName"></h2>
-                <p id="profileEmail"></p>
-                <p id="funnyMessage"></p>
+            <div class="hidden max-w-sm rounded overflow-hidden shadow-md" id="userProfile">
+                <img class="w-full" id="profileImage">
+                <div class="px-6 py-4">
+                    <h2 class="font-bold text-xl mb-2" id="profileName"></h2>
+                    <p class="text-neutral-600" id="profileEmail"></p>
+                    <p class="text-red-600" id="funnyMessage"></p>
+                </div>
             </div>
         </div>
     </main>

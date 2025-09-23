@@ -45,7 +45,9 @@ function displayProfile(user){
         message.innerHTML = 'Melon Status: No available melons';
     }
     catch(error){
-        console.log(error)
+        console.log(error);
+        clearStatusMessage();
+        showStatusMessage('There was an issue displaying your profile information :(')
     }
 }
 //function for connecting to the login API
@@ -68,7 +70,7 @@ async function loginUser(){
         console.log(response)
         if(processedResponse.accessToken){
             clearStatusMessage();
-            showStatusMessage('Login Successful: Welcome to Buri Melon');
+            showStatusMessage('Login Successful: Welcome to Buri Melon!');
             displayProfile(processedResponse)
         }
         else{
@@ -78,7 +80,7 @@ async function loginUser(){
     }
     catch(error){
         clearStatusMessage();
-        showStatusMessage('There was an error connecting to the API :(');
+        showStatusMessage('There was an error connecting to the API :( please reload and try again!');
     }
 }
 //the actual script that will run
