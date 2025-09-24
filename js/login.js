@@ -1,17 +1,3 @@
-
-//first create a function/event handler for login
-// make it run when the form submits
-//that function may or may not need to stop the form from reloading the page
-//then the function needs to get the data from the form
-//that data should then be sent through fetch in an await/async to the api
-//based on that response i need to check if the user is an actual user or not
-//if they are then i need to hide the login form,
-// and display their profile, so I have to get their information
-//otherwise some kind of error needs to be displayed instead
-//so there should be some kind of div with a hidden class on the screen
-//then i can get that div by id and set the innerhtml to what i want
-//I think my error handling should be in the main function and not in authenticate user?? NOT SURE.
-
 //helper functions for manipulating the dom
 function hideForm(){
     const instructions = document.getElementById('loginInstructions');
